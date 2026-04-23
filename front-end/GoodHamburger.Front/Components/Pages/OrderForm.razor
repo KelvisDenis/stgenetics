@@ -1,0 +1,167 @@
+@page "/orders/new"
+@page "/orders/{Id:guid}/edit"
+@inject GoodHamburgerApiClient ApiClient
+@inject NavigationManager NavigationManager
+
+
+<PageTitle>Pedido</PageTitle>
+
+<section class="hero">
+    <div>
+        <p class="eyebrow">Pedido</p>
+        <h1>@(IsEditMode ? "Editar pedido" : "Novo pedido")</h1>
+        <p>Selecione itens do cardapio e deixe o sistema calcular subtotal, desconto e total automaticamente.</p>
+    </div>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(ErrorMessage))
+{
+    <p class="error-banner">@ErrorMessage</p>
+}
+
+@if (MenuItems is null)
+{
+    <p>Carregando formulario...</p>
+}
+else
+{
+    <EditForm Model="Form" OnValidSubmit="HandleSubmitAsync" class="order-form">
+        <div class="card">
+            <label for="customerName">Cliente</label>
+            <InputText id="customerName" @bind-Value="Form.CustomerName" />
+        </div>
+
+        @foreach (var group in MenuItems.GroupBy(item => item.Type))
+        {
+            <div class="card">
+                <h2>@TranslateType(group.Key)</h2>
+                <p>Selecione no maximo um item desta categoria.</p>
+
+                @foreach (var item in group)
+                {
+                    <label class="checkbox-row">
+                        <input type="checkbox"
+                               checked="@Form.SelectedMenuItemIds.Contains(item.Id)"
+                               @onchange="@((args) => ToggleSelection(item.Id, args.Value is bool selected && selected))" />
+                        <span>@item.Name</span>
+                        <strong>@item.Price.ToString("C", Br)</strong>
+                    </label>
+                }
+            </div>
+        }
+
+        <div class="form-actions">
+            <button type="submit">@(IsSaving ? "Salvando..." : "Salvar pedido")</button>
+            @if (IsEditMode)
+            {
+                <button type="button" class="danger" disabled="@IsSaving" @onclick="DeleteAsync">Excluir</button>
+            }
+        </div>
+    </EditForm>
+}
+
+@code {
+    [Parameter]
+    public Guid? Id { get; set; }
+
+    private OrderFormModel Form { get; set; } = new();
+    private List<MenuItemViewModel>? MenuItems;
+    private string? ErrorMessage;
+    private bool IsSaving;
+    private bool IsEditMode => Id.HasValue;
+
+    private static CultureInfo Br = new("pt-BR");
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            MenuItems = await ApiClient.GetMenuAsync();
+
+            if (IsEditMode)
+            {
+                var existing = await ApiClient.GetOrderAsync(Id!.Value);
+                Form = new OrderFormModel
+                {
+                    CustomerName = existing.CustomerName,
+                    SelectedMenuItemIds = existing.Items.Select(item => item.MenuItemId).ToList()
+                };
+            }
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = ex.Message;
+        }
+    }
+
+    private void ToggleSelection(Guid itemId, bool selected)
+    {
+        if (selected)
+        {
+            if (!Form.SelectedMenuItemIds.Contains(itemId))
+            {
+                Form.SelectedMenuItemIds.Add(itemId);
+            }
+        }
+        else
+        {
+            Form.SelectedMenuItemIds.Remove(itemId);
+        }
+    }
+
+    private async Task HandleSubmitAsync()
+    {
+        IsSaving = true;
+        ErrorMessage = null;
+
+        try
+        {
+            if (IsEditMode)
+            {
+                await ApiClient.UpdateOrderAsync(Id!.Value, Form);
+            }
+            else
+            {
+                await ApiClient.CreateOrderAsync(Form);
+            }
+
+            NavigationManager.NavigateTo("/");
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = ex.Message;
+        }
+        finally
+        {
+            IsSaving = false;
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        IsSaving = true;
+        ErrorMessage = null;
+
+        try
+        {
+            await ApiClient.DeleteOrderAsync(Id!.Value);
+            NavigationManager.NavigateTo("/");
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = ex.Message;
+        }
+        finally
+        {
+            IsSaving = false;
+        }
+    }
+
+    private static string TranslateType(string type) => type switch
+    {
+        "Sandwich" => "Sanduiches",
+        "Side" => "Acompanhamentos",
+        "Drink" => "Bebidas",
+        _ => type
+    };
+}

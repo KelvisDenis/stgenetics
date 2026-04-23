@@ -1,0 +1,64 @@
+@page "/menu"
+@inject GoodHamburgerApiClient ApiClient
+
+<PageTitle>Cardapio</PageTitle>
+
+<section class="hero">
+    <div>
+        <p class="eyebrow">Cardapio</p>
+        <h1>Monte o combo certo</h1>
+        <p>Escolha no maximo um sanduiche, um acompanhamento e uma bebida para liberar os descontos.</p>
+    </div>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(ErrorMessage))
+{
+    <p class="error-banner">@ErrorMessage</p>
+}
+
+@if (Items is null)
+{
+    <p>Carregando cardapio...</p>
+}
+else
+{
+    <div class="menu-groups">
+        @foreach (var group in Items.GroupBy(item => item.Type))
+        {
+            <section class="card">
+                <h2>@TranslateType(group.Key)</h2>
+                <ul class="clean-list">
+                    @foreach (var item in group)
+                    {
+                        <li>@item.Name - @item.Price.ToString("C")</li>
+                    }
+                </ul>
+            </section>
+        }
+    </div>
+}
+
+@code {
+    private List<MenuItemViewModel>? Items;
+    private string? ErrorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Items = await ApiClient.GetMenuAsync();
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = ex.Message;
+        }
+    }
+
+    private static string TranslateType(string type) => type switch
+    {
+        "Sandwich" => "Sanduiches",
+        "Side" => "Acompanhamentos",
+        "Drink" => "Bebidas",
+        _ => type
+    };
+}

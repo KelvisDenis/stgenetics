@@ -1,0 +1,45 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodHamburger.Domain", "src\GoodHamburger.Domain\GoodHamburger.Domain.csproj", "{A9AB6571-E9A2-4BB6-B876-E21A18F0FA10}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodHamburger.Application", "src\GoodHamburger.Application\GoodHamburger.Application.csproj", "{D1494CDB-9CD0-4AB5-B230-83F764CA831E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodHamburger.Infra", "src\GoodHamburger.Infra\GoodHamburger.Infra.csproj", "{AD57B377-0362-4519-BD5D-809A0E40E944}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodHamburger.API", "src\GoodHamburger.API\GoodHamburger.API.csproj", "{DC6416D6-4EC8-4F6B-BD8C-F5DF7E163931}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoodHamburger.Tests", "tests\GoodHamburger.Tests\GoodHamburger.Tests.csproj", "{96FC9171-486F-4BEE-9D87-D6792B97D694}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A9AB6571-E9A2-4BB6-B876-E21A18F0FA10}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A9AB6571-E9A2-4BB6-B876-E21A18F0FA10}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A9AB6571-E9A2-4BB6-B876-E21A18F0FA10}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A9AB6571-E9A2-4BB6-B876-E21A18F0FA10}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D1494CDB-9CD0-4AB5-B230-83F764CA831E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D1494CDB-9CD0-4AB5-B230-83F764CA831E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D1494CDB-9CD0-4AB5-B230-83F764CA831E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D1494CDB-9CD0-4AB5-B230-83F764CA831E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AD57B377-0362-4519-BD5D-809A0E40E944}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD57B377-0362-4519-BD5D-809A0E40E944}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD57B377-0362-4519-BD5D-809A0E40E944}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD57B377-0362-4519-BD5D-809A0E40E944}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC6416D6-4EC8-4F6B-BD8C-F5DF7E163931}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC6416D6-4EC8-4F6B-BD8C-F5DF7E163931}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC6416D6-4EC8-4F6B-BD8C-F5DF7E163931}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC6416D6-4EC8-4F6B-BD8C-F5DF7E163931}.Release|Any CPU.Build.0 = Release|Any CPU
+		{96FC9171-486F-4BEE-9D87-D6792B97D694}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{96FC9171-486F-4BEE-9D87-D6792B97D694}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{96FC9171-486F-4BEE-9D87-D6792B97D694}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{96FC9171-486F-4BEE-9D87-D6792B97D694}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

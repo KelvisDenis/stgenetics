@@ -1,0 +1,40 @@
+## Build outputs
+bin/
+obj/
+out/
+publish/
+
+## Blazor generated static assets
+wwwroot/css/
+wwwroot/js/
+**/*.styles.css
+
+## Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+
+## ASP.NET Core secrets
+appsettings*.Secrets.json
+appsettings*.Development.json
+
+## Logs
+*.log
+
+## Node (caso use libs front)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## Rider / JetBrains
+.idea/
+
+## Docker
+docker-compose.override.yml

@@ -1,0 +1,20 @@
+services:
+  api:
+    build:
+      context: ./back-end
+      dockerfile: src/GoodHamburger.API/Dockerfile
+    container_name: goodhamburger-api
+    ports:
+      - "8080:8080"
+
+  front:
+    build:
+      context: ./front-end
+      dockerfile: GoodHamburger.Front/Dockerfile
+    container_name: goodhamburger-front
+    environment:
+      ApiSettings__BaseUrl: http://api:8080
+    depends_on:
+      - api
+    ports:
+      - "8081:8080"

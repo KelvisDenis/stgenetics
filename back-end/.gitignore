@@ -1,0 +1,42 @@
+## Build outputs
+bin/
+obj/
+out/
+publish/
+
+## Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## ASP.NET
+appsettings*.Secrets.json
+appsettings*.Development.json
+
+## Logs
+*.log
+
+## Dotnet tools
+.toolstargets
+.dotnet/
+
+## EF Core
+Migrations/*Snapshot.cs
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## Docker
+docker-compose.override.yml
+
+## Rider / JetBrains
+.idea/
+*.DotSettings.user
+
+## NuGet
+*.nupkg
+packages/

@@ -1,0 +1,76 @@
+@page "/"
+@inject GoodHamburgerApiClient ApiClient
+
+<PageTitle>Pedidos</PageTitle>
+
+<section class="hero">
+    <div>
+        <p class="eyebrow">Painel</p>
+        <h1>Pedidos cadastrados</h1>
+        <p>Consulte os pedidos, confira subtotais, descontos aplicados e siga para editar quando precisar.</p>
+    </div>
+    <a class="primary-link" href="/orders/new">Criar pedido</a>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(ErrorMessage))
+{
+    <p class="error-banner">@ErrorMessage</p>
+}
+
+@if (Orders is null)
+{
+    <p>Carregando pedidos...</p>
+}
+else if (Orders.Count == 0)
+{
+    <div class="card">
+        <p>Nenhum pedido cadastrado ainda.</p>
+    </div>
+}
+else
+{
+    <div class="order-grid">
+        @foreach (var order in Orders)
+        {
+            <article class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>@order.CustomerName</h2>
+                        <p>@order.CreatedAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</p>
+                    </div>
+                    <a href="/orders/@order.Id/edit">Editar</a>
+                </div>
+
+                <ul class="clean-list">
+                    @foreach (var item in order.Items)
+                    {
+                        <li>@item.Name - @item.UnitPrice.ToString("C")</li>
+                    }
+                </ul>
+
+                <div class="totals">
+                    <span>Subtotal: @order.Subtotal.ToString("C")</span>
+                    <span>Desconto: @order.Discount.ToString("C")</span>
+                    <strong>Total: @order.Total.ToString("C")</strong>
+                </div>
+            </article>
+        }
+    </div>
+}
+
+@code {
+    private List<OrderViewModel>? Orders;
+    private string? ErrorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Orders = await ApiClient.GetOrdersAsync();
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = ex.Message;
+        }
+    }
+}
